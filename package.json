@@ -1,19 +1,27 @@
 {
   "name": "take-screenshot-electron",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "module",
+  "description": "Desktop app to take screenshots of your screen",
+  "main": "dist_electron/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "electron-dev": "vite && electron .",
+    "electron-build": "vite build && electron-builder"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/danifromecuador/take-screenshot-electron.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "keywords": [
+    "screenshot",
+    "electron",
+    "desktop"
+  ],
+  "author": "danifromecuador",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/danifromecuador/take-screenshot-electron/issues"
   },
