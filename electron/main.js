@@ -38,8 +38,18 @@ app.on('activate', () => {
 })
 
 ipcMain.handle('capture-screenshot', async () => {
-  try {
-    const image = await mainWindow.webContents.capturePage()
+try {
+    const { screen } = require('electron')
+    const primaryDisplay = screen.getPrimaryDisplay()
+    const { width, height } = primaryDisplay.bounds
+    
+    // Captura región completa de pantalla
+    const image = await mainWindow.webContents.capturePage({ 
+      x: 0, 
+      y: 0, 
+      width, 
+      height 
+    })
     return image.toPNG()
   } catch (error) {
     console.error('Error capturando:', error)
