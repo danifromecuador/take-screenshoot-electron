@@ -36,3 +36,13 @@ app.on('activate', () => {
     createWindow()
   }
 })
+
+ipcMain.handle('capture-screenshot', async () => {
+  try {
+    const image = await mainWindow.webContents.capturePage()
+    return image.toPNG()
+  } catch (error) {
+    console.error('Error capturando:', error)
+    throw error
+  }
+})
