@@ -19,6 +19,23 @@ export default function App() {
     }
   }
 
+  const handleCopy = async () => {
+    if (!screenshot) return
+    try {
+      const img = await fetch(screenshot).then(r => r.blob())
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': img })
+      ])
+      alert('Captura copiada al portapapeles')
+    } catch (error) {
+      console.error('Error copiando:', error)
+    }
+  }
+
+  const handleClear = () => {
+    setScreenshot(null)
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 p-8">
       <div className="max-w-4xl mx-auto">
@@ -35,13 +52,30 @@ export default function App() {
         {screenshot && (
           <div className="mt-8">
             <img src={screenshot} alt="Screenshot" className="border-2 border-slate-600 rounded-lg max-w-full" />
-            <a
-              href={screenshot}
-              download="screenshot.png"
-              className="mt-4 inline-block px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg"
-            >
-              Descargar
-            </a>
+            
+            <div className="mt-4 flex gap-3">
+              <a
+                href={screenshot}
+                download={`screenshot-${Date.now()}.png`}
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition"
+              >
+                Descargar
+              </a>
+              
+              <button
+                onClick={handleCopy}
+                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition"
+              >
+                Copiar
+              </button>
+              
+              <button
+                onClick={handleClear}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition"
+              >
+                Limpiar
+              </button>
+            </div>
           </div>
         )}
       </div>
